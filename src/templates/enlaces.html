@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="enlaces-header">
+    <h2 class="page-title mb-0">Enlaces Creados</h2>
+    <a href="{{ url_for('links_c.home') }}" class="btn btn-crear">+ Crear Nuevo</a>
+</div>
+
+<div class="table-responsive mt-3">
+    <table class="table links-table">
+        <thead>
+            <tr>
+                <th>Miniatura</th>
+                <th>Descripción</th>
+                <th>URL Original</th>
+                <th>URL Acortada</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for link in links %}
+            <tr>
+                <td class="text-center align-middle">
+                    {% if link.image_url %}
+                        <img src="{{ link.image_url }}"
+                             alt="miniatura"
+                             class="link-thumb"
+                             onerror="this.style.display='none';">
+                    {% else %}
+                        <span class="text-muted small">Sin imagen</span>
+                    {% endif %}
+                </td>
+
+                <td class="align-middle">
+                    {{ link.description if link.description else '—' }}
+                </td>
+
+                <td class="align-middle original-url">
+                    {{ link.original_url }}
+                </td>
+
+                <td class="align-middle">
+                    <div class="short-url-wrapper">
+                        <span class="short-link" id="short-{{ link.short_code }}">
+                            {{ request.host_url }}r/{{ link.short_code }}
+                        </span>
+                        <button class="btn-copy"
+                                title="Copiar enlace"
+                                onclick="copyLink('short-{{ link.short_code }}', this)">
+                            &#x2398;
+                        </button>
+                    </div>
+                </td>
+
+                <td class="text-center align-middle">
+                    <form method="POST"
+                          action="{{ url_for('links_c.eliminar_link', link_id=link.id) }}"
+                          onsubmit="return confirm('¿Eliminar este enlace?');">
+                        <button type="submit" class="btn btn-eliminar">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">
+                    No hay enlaces. <a href="{{ url_for('links_c.home') }}">¡Crea el primero!</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function copyLink(id, btn) {
+    const text = document.getElementById(id).innerText.trim();
+    navigator.clipboard.writeText(text).then(() => {
+        btn.innerText = '✓';
+        setTimeout(() => btn.innerHTML = '&#x2398;', 1500);
+    });
+}
+</script>
+{% endblock %}

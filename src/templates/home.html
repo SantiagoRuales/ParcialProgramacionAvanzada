@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+
+        <h2 class="page-title">ACORTADOR DE ENLACES</h2>
+
+        <form method="POST" action="{{ url_for('links_c.home') }}">
+
+            <div class="mb-3">
+                <input
+                    type="text"
+                    class="form-control input-pill"
+                    name="original_url"
+                    placeholder="Pegar enlace"
+                    required
+                    autocomplete="off">
+            </div>
+
+            <div class="mb-3">
+                <input
+                    type="text"
+                    class="form-control input-pill"
+                    name="image_url"
+                    placeholder="Pegar dirección de imagen"
+                    required
+                    autocomplete="off">
+            </div>
+
+            <div class="mb-4">
+                <textarea
+                    class="form-control input-rect"
+                    name="description"
+                    placeholder="Descripción del enlace"
+                    rows="4"
+                    required></textarea>
+            </div>
+
+            <div>
+                <button type="submit" class="btn btn-submit">Enviar</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

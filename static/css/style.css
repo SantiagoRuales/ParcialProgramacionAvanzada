@@ -1,0 +1,229 @@
+/* ── Variables ─────────────────────────────────────────────────────────────── */
+:root {
+    --green-active: #4CAF50;
+    --bg-page: #f2f2f2;
+    --border-color: #ccc;
+    --text-dark: #222;
+}
+
+/* ── General ───────────────────────────────────────────────────────────────── */
+body {
+    background-color: var(--bg-page);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+}
+
+/* ── Navegación ────────────────────────────────────────────────────────────── */
+.app-nav {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #fff;
+}
+
+.nav-container {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-tab {
+    display: inline-block;
+    padding: 5px 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-tab:hover {
+    background-color: #e8f5e9;
+    color: var(--text-dark);
+}
+
+.nav-tab.active {
+    background-color: var(--green-active);
+    color: #fff;
+    border-color: var(--green-active);
+}
+
+/* ── Título de página ──────────────────────────────────────────────────────── */
+.page-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    margin: 28px 0 30px;
+}
+
+/* ── Inputs ────────────────────────────────────────────────────────────────── */
+.input-pill {
+    border-radius: 25px;
+    padding: 12px 22px;
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    background-color: #fafafa;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-pill:focus {
+    border-color: var(--green-active);
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.2);
+    outline: none;
+}
+
+.input-pill::placeholder,
+.input-rect::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+.input-rect {
+    border-radius: 10px;
+    padding: 12px 22px;
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    background-color: #fafafa;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-rect:focus {
+    border-color: var(--green-active);
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.2);
+    outline: none;
+}
+
+/* ── Botón Enviar ──────────────────────────────────────────────────────────── */
+.btn-submit {
+    border: 1px solid var(--text-dark);
+    border-radius: 20px;
+    padding: 6px 28px;
+    font-size: 0.9rem;
+    background-color: #fff;
+    color: var(--text-dark);
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-submit:hover {
+    background-color: var(--green-active);
+    color: #fff;
+    border-color: var(--green-active);
+}
+
+/* ── Tabla de enlaces ──────────────────────────────────────────────────────── */
+.links-table {
+    background-color: #fff;
+    font-size: 0.9rem;
+}
+
+.links-table thead th {
+    background-color: #2d2d2d;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+    border: 1px solid #444;
+    vertical-align: middle;
+}
+
+.links-table td {
+    border: 1px solid var(--border-color);
+    vertical-align: middle;
+    padding: 10px 14px;
+}
+
+.original-url {
+    font-weight: 700;
+    word-break: break-all;
+    max-width: 220px;
+}
+
+.link-thumb {
+    max-width: 80px;
+    max-height: 80px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.short-link {
+    color: #1a73e8;
+    word-break: break-all;
+    font-size: 0.85rem;
+}
+
+.short-link:hover {
+    color: var(--green-active);
+}
+
+/* ── Cabecera de la vista enlaces ──────────────────────────────────────────── */
+.enlaces-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 28px 0 10px;
+}
+
+.btn-crear {
+    background-color: #1a73e8;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.btn-crear:hover {
+    background-color: #1558b0;
+    color: #fff;
+}
+
+/* ── Botón eliminar ────────────────────────────────────────────────────────── */
+.btn-eliminar {
+    background-color: #e53935;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.btn-eliminar:hover {
+    background-color: #b71c1c;
+    color: #fff;
+}
+
+/* ── URL acortada con botón copiar ─────────────────────────────────────────── */
+.short-url-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-copy {
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #555;
+    transition: background-color 0.15s;
+    flex-shrink: 0;
+}
+
+.btn-copy:hover {
+    background-color: #e8f5e9;
+    border-color: var(--green-active);
+    color: var(--green-active);
+}

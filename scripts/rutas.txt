@@ -1,0 +1,69 @@
+================================================================
+  RUTAS DEL PROYECTO – Acortador de Enlaces
+  Aplicación: Flask + MySQL + MongoDB
+================================================================
+
+┌──────────────────────────────────────────────────────────────┐
+│  MÉTODO  │  RUTA                │  DESCRIPCIÓN               │
+├──────────────────────────────────────────────────────────────┤
+│  GET     │  /                   │  Página principal con el   │
+│          │                      │  formulario para acortar   │
+│          │                      │  un enlace nuevo.          │
+├──────────────────────────────────────────────────────────────┤
+│  POST    │  /                   │  Procesa el formulario:    │
+│          │                      │  guarda el enlace en MySQL │
+│          │                      │  y la imagen en MongoDB.   │
+│          │                      │  Redirige a /enlaces.      │
+├──────────────────────────────────────────────────────────────┤
+│  GET     │  /enlaces            │  Lista todos los enlaces   │
+│          │                      │  acortados. Combina datos  │
+│          │                      │  de MySQL y MongoDB.       │
+├──────────────────────────────────────────────────────────────┤
+│  GET     │  /r/<short_code>     │  Redirige al URL original  │
+│          │                      │  asociado al código corto. │
+│          │                      │  Incrementa el contador de │
+│          │                      │  clics en MongoDB.         │
+└──────────────────────────────────────────────────────────────┘
+
+================================================================
+  DISTRIBUCIÓN DE DATOS
+================================================================
+
+  MySQL (base de datos relacional)
+  ─────────────────────────────────
+  Tabla: links
+    - id           INT  PK AUTO_INCREMENT
+    - original_url TEXT NOT NULL
+    - short_code   VARCHAR(10) UNIQUE
+    - description  TEXT
+    - created_at   DATETIME
+
+  MongoDB (base de datos documental)
+  ────────────────────────────────────
+  Colección: link_images
+    - link_id    : referencia al id de MySQL
+    - short_code : código corto (índice único)
+    - image_url  : URL de imagen asociada
+    - clicks     : contador de redirecciones
+    - created_at : fecha de creación
+
+================================================================
+  CÓMO EJECUTAR EL PROYECTO
+================================================================
+
+  1. Instalar dependencias:
+       pip install -r requirements.txt
+
+  2. Crear la base de datos MySQL:
+       mysql -u root -p < scripts/mysql_schema.sql
+
+  3. Poblar MongoDB:
+       mongosh < scripts/mongo_seed.js
+
+  4. Iniciar la aplicación:
+       python app.py
+
+  5. Abrir en el navegador:
+       http://127.0.0.1:5000
+
+================================================================
